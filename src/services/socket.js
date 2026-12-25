@@ -1,5 +1,6 @@
 import { io } from 'socket.io-client'
 import { BASE_URL } from '../utils/constant'
+import { useAuthStore } from '../app/store/authStore'
 
 let socket = null
 
@@ -8,6 +9,7 @@ export const connectSocket = () => {
     socket = io(BASE_URL, {
       transports: ['websocket'],
       withCredentials: true,
+      auth: (cb) => cb({ token: useAuthStore.getState().token }),
       forceNew: true, // ✅ add here
     })
   }
