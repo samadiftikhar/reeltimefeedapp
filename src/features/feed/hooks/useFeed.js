@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
 import { feedApi } from '../api/feedApi.js'
 
@@ -9,9 +9,9 @@ const feedKeys = {
 
 export function usePostsQuery(page, limit) {
   return useQuery({
-    queryKey: ['feed', 'posts'],
+    queryKey: [...feedKeys.posts(), page, limit],
     queryFn: () => feedApi.getPosts({ page, limit }),
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
   })
 }
 export function usePostQuery(id) {

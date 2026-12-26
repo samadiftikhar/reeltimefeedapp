@@ -32,15 +32,11 @@ export function FeedPage() {
 
   const queryClient = useQueryClient()
 
-  // ✅ FIXED: SINGLE SOURCE OF TRUTH KEY
-  const queryKey = ['feed', 'posts']
-
   // ✅ SOCKET (SENIOR CLEAN APPROACH)
   usePostSocket((data) => {
     postEventHandler({
       data,
       queryClient,
-      queryKey,
     })
   })
 
